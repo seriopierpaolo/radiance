@@ -1,0 +1,40 @@
+[project]
+name = "radar-camera-fusion-radiate"
+version = "1.0.0"
+description = "Weather-aware radar-native camera-radar fusion for vehicle detection on RADIATE"
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib>=3.8",   # imported by the vendored RADIATE SDK
+  "numpy>=1.26",
+  "pandas>=2.2",       # imported by the vendored RADIATE SDK
+  "opencv-python-headless>=4.9",
+  "pillow>=10",
+  "pycocotools>=2.0.7",
+  "pyyaml>=6",
+  "tensorboard>=2.16",
+  "torch==2.5.1",
+  "torchmetrics[detection]>=1.4",
+  "torchvision==0.20.1",
+  "tqdm>=4.66",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[tool.ruff]
+line-length = 110
+exclude = [".venv", "radiate_sdk"]
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+torchvision = { index = "pytorch-cu121" }
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
